@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The God Molecules</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #181410;
+    --paper: #faf7f2;
+    --warm-mid: #ede5d8;
+    --accent: #9b3a24;
+    --accent-light: #c4603f;
+    --muted: #7a6a58;
+    --rule: #ddd5c5;
+    --card-bg: #f7f2ea;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 17px; scroll-behavior: smooth; }
+
+body {
+background: var(–paper);
+color: var(–ink);
+font-family: ‘Lora’, Georgia, serif;
+line-height: 1.9;
+-webkit-font-smoothing: antialiased;
+}
+
+.topbar {
+padding: 1rem 1.5rem;
+border-bottom: 1px solid var(–rule);
+display: flex;
+justify-content: space-between;
+align-items: center;
+animation: fadeIn 0.6s ease forwards;
+}
+
+.topbar-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(–muted);
+}
+
+.read-time {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+color: var(–muted);
+letter-spacing: 0.08em;
+}
+
+.hero {
+max-width: 720px;
+margin: 0 auto;
+padding: 4rem 1.5rem 2.5rem;
+animation: fadeUp 0.9s ease forwards 0.2s;
+opacity: 0;
+}
+
+.tag-row {
+display: flex;
+align-items: center;
+gap: 0.6rem;
+margin-bottom: 2rem;
+flex-wrap: wrap;
+}
+
+.tag {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–accent);
+background: #f5e4de;
+padding: 0.25rem 0.6rem;
+border-radius: 2px;
+}
+
+.tag-dot {
+width: 3px;
+height: 3px;
+border-radius: 50%;
+background: var(–rule);
+}
+
+h1 {
+font-family: ‘Lora’, Georgia, serif;
+font-size: clamp(2.6rem, 8vw, 4.4rem);
+font-weight: 700;
+line-height: 1.08;
+letter-spacing: -0.025em;
+color: var(–ink);
+margin-bottom: 1.2rem;
+}
+
+h1 .cursive {
+font-style: italic;
+color: var(–accent);
+}
+
+.subtitle {
+font-size: clamp(1rem, 2.5vw, 1.15rem);
+font-style: italic;
+color: var(–muted);
+line-height: 1.7;
+font-weight: 400;
+max-width: 580px;
+margin-bottom: 2.5rem;
+}
+
+.hero-rule {
+border: none;
+border-top: 1px solid var(–rule);
+margin-bottom: 1.5rem;
+}
+
+.meta-row {
+display: flex;
+gap: 1.5rem;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.62rem;
+color: var(–muted);
+letter-spacing: 0.08em;
+flex-wrap: wrap;
+}
+
+article {
+max-width: 660px;
+margin: 0 auto;
+padding: 3rem 1.5rem 6rem;
+animation: fadeUp 0.9s ease forwards 0.4s;
+opacity: 0;
+}
+
+p {
+margin-bottom: 1.5rem;
+font-size: 1rem;
+color: var(–ink);
+font-weight: 400;
+}
+
+p.opening {
+font-size: 1.12rem;
+line-height: 1.88;
+font-weight: 500;
+color: #1a1410;
+margin-bottom: 1.8rem;
+}
+
+p.opening::first-letter {
+font-family: ‘Lora’, serif;
+font-size: 3.8rem;
+font-weight: 700;
+float: left;
+line-height: 0.8;
+margin: 0.12em 0.1em 0 0;
+color: var(–accent);
+}
+
+h2 {
+font-family: ‘Lora’, Georgia, serif;
+font-size: 1.5rem;
+font-weight: 700;
+color: var(–ink);
+margin: 3.5rem 0 1rem;
+line-height: 1.25;
+letter-spacing: -0.01em;
+padding-top: 1rem;
+border-top: 1px solid var(–rule);
+}
+
+blockquote {
+margin: 2.5rem 0;
+padding: 1.6rem 1.8rem 1.4rem;
+background: var(–card-bg);
+border-left: 3px solid var(–accent);
+border-radius: 0 4px 4px 0;
+}
+
+blockquote p {
+font-style: italic;
+font-size: 1.05rem;
+line-height: 1.75;
+color: #2a1f12;
+margin-bottom: 0.8rem;
+font-weight: 400;
+}
+
+blockquote cite {
+display: block;
+font-family: ‘DM Mono’, monospace;
+font-size: 0.65rem;
+letter-spacing: 0.08em;
+color: var(–muted);
+font-style: normal;
+}
+
+.pull {
+margin: 3rem 0;
+padding: 2rem 1.5rem;
+text-align: center;
+background: var(–warm-mid);
+border-radius: 6px;
+}
+
+.pull p {
+font-family: ‘Lora’, serif;
+font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+font-style: italic;
+font-weight: 500;
+line-height: 1.65;
+color: var(–ink);
+margin: 0;
+}
+
+.card-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 0.8rem;
+margin: 2rem 0;
+}
+
+.card {
+background: var(–card-bg);
+border: 1px solid var(–rule);
+border-radius: 6px;
+padding: 1rem 1.1rem;
+}
+
+.card-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.58rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–accent);
+margin-bottom: 0.4rem;
+}
+
+.card p {
+font-size: 0.88rem;
+line-height: 1.6;
+color: var(–ink);
+margin: 0;
+}
+
+.highlight-box {
+background: #f5e8df;
+border-radius: 6px;
+padding: 1.4rem 1.6rem;
+margin: 2.2rem 0;
+}
+
+.highlight-box p {
+font-size: 0.95rem;
+line-height: 1.78;
+margin: 0;
+color: #2a1a10;
+}
+
+.highlight-box strong {
+color: var(–accent);
+}
+
+.src {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.58rem;
+letter-spacing: 0.1em;
+background: var(–ink);
+color: var(–paper);
+padding: 0.12rem 0.45rem;
+border-radius: 2px;
+vertical-align: middle;
+margin-left: 0.3rem;
+}
+
+.endmark {
+text-align: center;
+margin: 3rem 0 1.5rem;
+color: var(–accent);
+font-size: 1.1rem;
+letter-spacing: 0.7em;
+opacity: 0.5;
+}
+
+.footnotes {
+margin-top: 4rem;
+padding-top: 2rem;
+border-top: 2px solid var(–rule);
+}
+
+.footnotes-label {
+font-family: ‘DM Mono’, monospace;
+font-size: 0.6rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–muted);
+margin-bottom: 1.2rem;
+}
+
+.footnotes ol { padding-left: 1.2rem; }
+
+.footnotes li {
+font-size: 0.78rem;
+color: var(–muted);
+line-height: 1.65;
+margin-bottom: 0.55rem;
+font-family: ‘Inter’, sans-serif;
+font-weight: 300;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(20px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+html { font-size: 16px; }
+.hero { padding: 2.5rem 1.2rem 2rem; }
+article { padding: 2rem 1.2rem 5rem; }
+h1 { font-size: 2.4rem; }
+.card-grid { grid-template-columns: 1fr; }
+blockquote { padding: 1.2rem 1.3rem; }
+.pull { padding: 1.5rem 1.2rem; }
+.meta-row { gap: 1rem; }
+p.opening::first-letter { font-size: 3.2rem; }
+.tag-dot { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-label">The Examined Mind</span>
+  <span class="read-time">18 min read</span>
+</div>
+
+<div class="hero">
+  <div class="tag-row">
+    <span class="tag">Consciousness</span>
+    <span class="tag-dot"></span>
+    <span class="tag">Philosophy</span>
+    <span class="tag-dot"></span>
+    <span class="tag">Science</span>
+  </div>
+
+  <h1>The <span class="cursive">God</span> Molecules</h1>
+
+  <p class="subtitle">Thousands of people across every century and culture took these substances and came back describing the same thing. Not something similar. The exact same thing. Science has spent fifty years trying not to deal with that.</p>
+
+  <hr class="hero-rule">
+  <div class="meta-row">
+    <span>Long Essay</span>
+    <span>Philosophy of Mind</span>
+    <span>2025</span>
+  </div>
+</div>
+
+<article>
+
+<p class="opening">There is a category of human experience so stubbornly consistent across centuries and continents that dismissing it starts to feel like the less rational position. People take certain substances — mushrooms grown in fields, plants from the Amazon, compounds synthesized in Swiss laboratories — and they come back describing the same thing. The boundary between self and universe dissolves. Something vast and conscious seems to look back at them. They return convinced, often permanently, that what we call ordinary reality is a very thin slice of something much larger.</p>
+
+<p>This is not a fringe phenomenon. It is one of the most documented experiences in human history. And for fifty years, the scientists most positioned to study it were legally prevented from doing so.</p>
+
+<p>That is starting to change. What is emerging from the research is strange enough to deserve serious attention.</p>
+
+<h2>What They Actually Are</h2>
+
+<p>Psychedelics are psychoactive substances that alter perception, mood, and cognition. Most classic ones work by binding to serotonin receptors in the brain, particularly the 5-HT2A receptor. The main ones are psilocybin (found in over 200 species of fungi), LSD (synthesized in 1938 by Swiss chemist Albert Hofmann from ergot fungus), DMT (present in dozens of plants and in trace amounts in the human body itself), and mescaline (derived from the peyote cactus, used ceremonially for at least five thousand years).<span class="src">¹</span></p>
+
+<p>They do not all come from mushrooms, even though mushrooms get most of the cultural attention. The Sonoran Desert toad secretes 5-MeO-DMT through its skin. The ancient Greek ritual brew called <em>kykeon</em> is believed by many scholars to have contained ergot derivatives. Syrian rue — a plant growing across the Middle East — contains the same compounds used to activate DMT in Amazonian ayahuasca. The chemistry is everywhere. Humans have been finding it for as long as humans have existed.</p>
+
+<div class="card-grid">
+  <div class="card">
+    <div class="card-label">Psilocybin</div>
+    <p>Found in 200+ mushroom species. Used ceremonially for 3,000+ years. Currently in FDA Breakthrough Therapy trials.</p>
+  </div>
+  <div class="card">
+    <div class="card-label">DMT</div>
+    <p>Present in dozens of plants and trace amounts in the human body. Produces the most intense and brief psychedelic experience known.</p>
+  </div>
+  <div class="card">
+    <div class="card-label">LSD</div>
+    <p>Synthesized from ergot fungus in 1938. Active in microgram doses. Sparked both a counterculture and a political crackdown.</p>
+  </div>
+  <div class="card">
+    <div class="card-label">Mescaline</div>
+    <p>From the peyote cactus. Used in Indigenous ceremony for at least 5,000 years. One of the oldest documented sacraments on Earth.</p>
+  </div>
+</div>
+
+<p>What they are not is addictive in any meaningful pharmacological sense. Unlike alcohol, opioids, or nicotine — all of which hijack the brain's dopamine reward pathway — classical psychedelics don't work that way. The body builds tolerance so quickly that taking psilocybin two days in a row renders the second dose nearly inert. A 2010 analysis in <em>The Lancet</em> ranked alcohol as the most harmful drug in the UK when accounting for harm to both users and others, significantly above LSD or psilocybin mushrooms.<span class="src">²</span></p>
+
+<h2>Why They're Illegal (A Political Story, Not a Scientific One)</h2>
+
+<p>In 1970, the Nixon administration placed psilocybin and LSD in Schedule I of the Controlled Substances Act. Schedule I means "no accepted medical use and high potential for abuse." Research was effectively shut down for four decades. The reasoning, it turns out, had almost nothing to do with pharmacology.</p>
+
+<blockquote>
+  <p>We knew we couldn't make it illegal to be against the war or Black. By getting the public to associate hippies with marijuana and Blacks with heroin, and then criminalizing both heavily, we could disrupt those communities.</p>
+  <cite>John Ehrlichman, Nixon's domestic policy advisor, 1994 interview with journalist Dan Baum</cite>
+</blockquote>
+
+<p>Psychedelics had become the chemical signature of a counterculture that was threatening to those in power. Scheduling them was not a health decision. It was a political one. And it set back our understanding of consciousness by at least a generation.</p>
+
+<p>Meanwhile, alcohol — which causes liver disease, contributes to violence, kills hundreds of thousands globally each year, and carries genuine physical dependency — remained fully legal, heavily marketed, and socially normalized. The inconsistency is not subtle. It is just rarely spoken about directly.</p>
+
+<h2>What Is Actually Happening in the Brain</h2>
+
+<p>The most significant discovery in modern psychedelic neuroscience involves something called the Default Mode Network. This is a set of brain regions responsible for self-referential thought: the sense of being a continuous "I" moving through time, the voice in your head narrating your life, the ongoing mental construction of identity. It is what is active when you are ruminating, planning, or replaying memories.</p>
+
+<p>Psychedelics suppress it dramatically.<span class="src">³</span></p>
+
+<p>Robin Carhart-Harris at Imperial College London used neuroimaging to show that psilocybin reduces activity in the DMN, producing what feels subjectively like ego dissolution: the temporary collapse of the boundary between self and world. The brain does not go quiet when this happens. It actually becomes more connected in unusual ways, with regions communicating that do not normally talk to each other. What emerges is not chaos. It feels, to the person experiencing it, like a profound expansion.</p>
+
+<div class="pull">
+  <p>The question researchers have begun asking carefully is whether the Default Mode Network is producing selfhood, or merely filtering a wider field of experience that was always there.</p>
+</div>
+
+<p>Whether ordinary waking consciousness is something like a spotlight — useful and focused, but excluding almost everything — and whether these molecules temporarily widen the beam. That is not a question with an easy answer. But it is being asked now by serious scientists, not just mystics.</p>
+
+<h2>The Shared Visions Problem</h2>
+
+<p>Here is the thing that makes psychedelic research genuinely philosophically uncomfortable for anyone paying close attention: the experiences are too consistent.</p>
+
+<p>An Amazonian shaman who has never left the jungle and a neuroscientist in a clinical trial at Johns Hopkins take DMT and describe, independently, encountering small entities with distinct personalities. They describe a sense of entering a space that feels more real than physical reality. They describe receiving information that seems to come from outside rather than inside themselves.<span class="src">⁴</span></p>
+
+<p>A medieval Islamic mystic in 13th century Andalusia and someone who has taken high-dose psilocybin in a Baltimore research facility describe, using completely different frameworks and vocabularies, the identical experience: the self dissolving into a ground of being that is simultaneously everything and nothing, intelligent and somehow loving.</p>
+
+<p>The materialist explanation is that this consistency simply reflects shared brain architecture. When the Default Mode Network goes offline, all human brains produce similar experiences for the same reason all human brains process music through similar circuitry. Interesting neuroscience. No metaphysical implications required.</p>
+
+<p>The other explanation is that the consistency is data of a different kind. That these molecules are removing a filter. And what people keep seeing when the filter comes down is something that was always there.</p>
+
+<div class="highlight-box">
+  <p>Researchers at Johns Hopkins who administer psilocybin to lifelong atheists watch them return <strong>genuinely shaken in their certainty</strong>, describing encounters with something they can only call presence, or love, or intelligence. These are not suggestible people. The experiences are rated among <strong>the most meaningful of their entire lives</strong>, comparable to the birth of a child or the death of a parent. That is a strange thing for a molecule to do.</p>
+</div>
+
+<h2>The Ancients Knew Something</h2>
+
+<p>The use of psychoactive plants in religious and spiritual contexts is not a counterculture invention. It is one of the oldest documented human practices on record.</p>
+
+<p>The Eleusinian Mysteries were the most prestigious religious ritual of ancient Greece. Plato attended. So did Aristotle, Sophocles, and Cicero. At the center of the ritual was a brew called <em>kykeon</em>. In 1978, scholars Albert Hofmann, R. Gordon Wasson, and Carl Ruck published <em>The Road to Eleusis</em>, presenting the case that kykeon contained ergot-derived compounds chemically related to LSD. The initiates described transformative encounters with divinity — seeing something that permanently changed their relationship with death.<span class="src">⁶</span></p>
+
+<p>The ancient Vedic hymns of India describe a divine drink called Soma, consumed by gods and priests alike, with reverence suggesting an actual substance rather than a metaphor. Ethnobotanist R. Gordon Wasson argued it was prepared from the Amanita muscaria mushroom. The Aztecs called psilocybin mushrooms <em>teonanácatl</em> — flesh of the gods — and used them in ceremonies going back at least three thousand years, documented in Mesoamerican stonework from 1000 BCE.<span class="src">⁷</span></p>
+
+<p>The Mazatec shaman María Sabina, whose ceremonies first brought psilocybin mushrooms to Western attention in the 1950s, described the mushrooms not as a drug but as a presence. Something with its own intelligence that spoke through her rather than to her. "The mushroom is like God," she said. "It speaks."</p>
+
+<h2>Moses, Acacia, and the Burning Bush</h2>
+
+<p>In 2008, Benny Shanon — professor of cognitive psychology at Hebrew University in Jerusalem — published a paper in the peer-reviewed journal <em>Time and Mind</em> that caused significant controversy. His argument was botanical and pharmacological rather than theological, and it is genuinely difficult to dismiss on those grounds.<span class="src">⁸</span></p>
+
+<p>The acacia tree appears throughout the Old Testament as sacred. The Ark of the Covenant was built from acacia wood. The burning bush is widely theorized to have been an acacia. Here is the relevant fact: acacia trees contain significant concentrations of DMT in their bark and root material. The Syrian rue plant, growing abundantly across the Sinai region, contains the exact compounds needed to activate DMT orally. That is the same chemical combination used in Amazonian ayahuasca.</p>
+
+<p>Both plants were present, accessible, and known to people of the ancient Near East.</p>
+
+<p>Now look at what the Biblical text actually describes. A bush that burns without being consumed — a visual phenomenon consistent with how DMT distorts the perception of fire. A voice emanating from something with no visible source. A command to remove sandals because the ground is suddenly holy. That heightened significance of ordinary things becoming extraordinarily meaningful is one of the most reliably reported features of these states. And Moses descending the mountain with his face glowing so intensely that people could not look at him.</p>
+
+<p>Shanon does not claim this proves anything theological. His point is pharmacological: the substances were there, the experiential descriptions match, and the assumption that the ancient Near East was somehow isolated from psychoactive plant knowledge — when every other ancient culture studied was deeply familiar with it — is the assumption that actually requires explanation.</p>
+
+<p>And then there is the deeper question his paper forces. Even if Moses was in an altered state, does that make the encounter less real? If the experience of receiving something from beyond yourself is indistinguishable from actually receiving it — what exactly is the difference? That question does not have a clean answer.</p>
+
+<h2>Ego Death and the Oneness Problem</h2>
+
+<p>The experience at the center of all of this is called ego dissolution, or ego death. It is the temporary collapse of what feels like the self.</p>
+
+<p>In ordinary consciousness, you are a bounded entity moving through time. There is a "you" behind your eyes, looking out, distinct from everything it observes. This feels obvious and permanent.</p>
+
+<p>Under certain conditions — deep contemplative practice, fasting, breathwork, or psychedelics — this sense of boundedness dissolves. The "I" that was always narrating experience goes quiet. What remains is awareness without a center. Being without edges. And what people consistently report in that state is not absence or emptiness. It is a quality of presence, intelligence, and something they can only describe as love, that seems to be the ground everything was sitting on all along.</p>
+
+<p>Ibn Arabi, the 13th century Islamic mystic, wrote that the universe is God experiencing himself through infinite forms. Each individual self is a temporary wave on an ocean that was always divine. The Hindu school of Advaita Vedanta teaches that the individual self and universal consciousness are not two different things — that the perception of separation is the fundamental illusion. Buddhist <em>anatta</em> points at the same structure from another angle.</p>
+
+<p>These traditions arrived at this independently. Different continents, different centuries, no contact with each other. Different frameworks, different practices, different vocabularies. The same conclusion.</p>
+
+<p>What is harder to explain is why a molecule grown in a field of fungus can apparently take someone to the same place in four hours.</p>
+
+<h2>The Limit of the Current Framework</h2>
+
+<p>In 1995, philosopher David Chalmers identified what he called the Hard Problem of Consciousness: why is there subjective experience at all? Why does anything feel like something from the inside? A complete physical description of every neuron firing in a brain would still not explain why there is an inner experience accompanying it. This is not a gap we are close to closing. It is a foundational, unresolved problem at the heart of our understanding of reality.<span class="src">⁹</span></p>
+
+<p>Science is extraordinary at measuring and predicting physical phenomena. It is less clear that it is the right tool for things that are, by definition, subjective. If there are dimensions of reality that do not submit to third-person measurement — consciousness, meaning, presence — then the absence of scientific proof is not the same as disproof. It may simply mean the instrument is wrong for the object being studied.</p>
+
+<p>There is something intellectually suspicious about a civilization that has existed for a few thousand years, developed modern science for roughly three hundred of them, and concluded it basically has the framework for explaining everything. We cannot explain why there is something rather than nothing. We cannot explain what came before the Big Bang. We cannot explain what consciousness is, where it comes from, or why the universe has the precise physical constants that allow life to exist at all. These are not small gaps. They are foundational ones.</p>
+
+<div class="pull">
+  <p>Every major expansion in human knowledge required first admitting that the current framework was insufficient. The next frontier may require the same humility about consciousness and perception.</p>
+</div>
+
+<p>Newton's mechanics were not refined into quantum physics. They were broken open by the discovery that reality at small scales behaves in ways that violate classical logic entirely. The people who are most certain that mystical experience is "just brain chemistry" are displaying the same energy as people who were once certain the Earth was the center of the universe. Confident. Reasonable-sounding. And possibly missing something enormous.</p>
+
+<h2>What the Research Is Finding Now</h2>
+
+<p>After four decades of enforced silence, psychedelic research has resumed at serious institutions. The results are striking enough that the FDA granted psilocybin "Breakthrough Therapy" designation for treatment-resistant depression, accelerating its path through clinical trials.<span class="src">¹⁰</span></p>
+
+<p>Studies at Johns Hopkins, NYU, and Imperial College London have found that a single psilocybin session produces significant, lasting reductions in depression, anxiety, and addiction. Cancer patients given psilocybin before death reported dramatically reduced end-of-life anxiety. Lifelong smokers quit after a single session at rates no other intervention comes close to. People with treatment-resistant depression, for whom nothing had worked for years, reported full remissions.<span class="src">¹¹</span></p>
+
+<p>But the finding researchers keep returning to is the one they cannot quite account for mechanistically: the mystical experience itself. The more profound and unity-type the experience during the session, the greater the therapeutic benefit afterward. The medicine and the mysticism are not separable. The encounter with whatever it is people encounter seems to actually be the mechanism of healing.</p>
+
+<p>What to make of that is left, for now, as an open question.</p>
+
+<h2>The Honest Position</h2>
+
+<p>None of this proves the existence of God, or that consciousness is fundamental to the universe, or that the ego is an illusion. These are questions that may never be resolved in the language of proof.</p>
+
+<p>What it does suggest is that human consciousness is capable of states that do not fit neatly into the materialist framework. That those states have been reached independently by people across every culture and century using every available method: fasting, silence, plants, fungi, breathwork, contemplation. That the experiences described in those states are consistent in ways that demand explanation. And that the consistency might be data, even if we do not yet have the framework to interpret it correctly.</p>
+
+<p>We do not know what consciousness is. We do not know if it is produced by brains or received through them. We do not know whether the sense of oneness people keep describing is an artifact of neurochemistry or a glimpse of something structural about reality. We do not know whether the beings people encounter in deep DMT states are hallucinations or something else entirely.</p>
+
+<p>What we do know is that the question is real. That dismissing it is not the same as answering it. And that the people who have looked most closely — the shamans, the mystics, the researchers watching someone emerge from a psilocybin session with tears on their face saying they finally understand — come back with the same report.</p>
+
+<p>Something is there.</p>
+
+<p>We just have not figured out what to call it yet.</p>
+
+<div class="endmark">✦ ✦ ✦</div>
+
+<div class="footnotes">
+  <p class="footnotes-label">Sources & Further Reading</p>
+  <ol>
+    <li>Nichols, D.E. (2016). "Psychedelics." <em>Pharmacological Reviews</em>, 68(2), 264–355.</li>
+    <li>Nutt, D.J. et al. (2010). "Drug harms in the UK: a multicriteria decision analysis." <em>The Lancet</em>, 376(9752), 1558–1565.</li>
+    <li>Carhart-Harris, R.L. et al. (2012). "Neural correlates of the psychedelic state as determined by fMRI studies with psilocybin." <em>PNAS</em>, 109(6), 2138–2143.</li>
+    <li>Strassman, R. (2001). <em>DMT: The Spirit Molecule.</em> Park Street Press.</li>
+    <li>Griffiths, R.R. et al. (2006). "Psilocybin can occasion mystical-type experiences having substantial and sustained personal meaning." <em>Psychopharmacology</em>, 187, 268–283.</li>
+    <li>Wasson, R.G., Hofmann, A., Ruck, C.A.P. (1978). <em>The Road to Eleusis.</em> Harcourt Brace Jovanovich.</li>
+    <li>Wasson, R.G. (1957). "Seeking the Magic Mushroom." <em>LIFE Magazine</em>, May 13.</li>
+    <li>Shanon, B. (2008). "Biblical Entheogens: a Speculative Hypothesis." <em>Time and Mind</em>, 1(1), 51–74.</li>
+    <li>Chalmers, D. (1995). "Facing Up to the Problem of Consciousness." <em>Journal of Consciousness Studies</em>, 2(3), 200–219.</li>
+    <li>FDA Breakthrough Therapy Designation for psilocybin. COMPASS Pathways, 2018; Usona Institute, 2019.</li>
+    <li>Carhart-Harris, R. et al. (2021). "Trial of psilocybin versus escitalopram for depression." <em>New England Journal of Medicine</em>, 384, 1402–1411.</li>
+  </ol>
+</div>
+
+</article>
+</body>
+</html>
